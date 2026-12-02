@@ -6,7 +6,7 @@ import { ConfigProvider, Switch } from "antd";
 import { GatewayImageSettings } from "@/components/gateway-settings";
 import { gatewayImageCaps } from "@/lib/ai-media-gateway";
 import { type CanvasTheme } from "@/lib/canvas-theme";
-import type { AiConfig } from "@/stores/use-config-store";
+import { useConfigStore, type AiConfig } from "@/stores/use-config-store";
 
 const qualityOptions = [
     { value: "auto", label: "自动" },
@@ -43,6 +43,7 @@ export const imageSizeOptions = aspectOptions.map((item) => ({
 type ImageSettingsPanelProps = {
     config: AiConfig;
     onConfigChange: (key: "quality" | "size" | "count" | "imageBackground", value: string) => void;
+    onOutputFormatChange?: (format: string) => void;
     theme: CanvasTheme;
     showTitle?: boolean;
     showSize?: boolean;
@@ -52,10 +53,11 @@ type ImageSettingsPanelProps = {
     quickCount?: number;
 };
 
-export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = true, showSize = true, showCount = true, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5", maxCount = 15, quickCount = 10 }: ImageSettingsPanelProps) {
+export function ImageSettingsPanel({ config, onConfigChange, onOutputFormatChange, theme, showTitle = true, showSize = true, showCount = true, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5", maxCount = 15, quickCount = 10 }: ImageSettingsPanelProps) {
     const [snapDimensionToStep, setSnapDimensionToStep] = useState(true);
     const gateway = gatewayImageCaps(config, config.model || config.imageModel);
     const quality = config.quality || "auto";
+    const outputFormat = useConfigStore((state) => (onOutputFormatChange ? config : state.config).imageOutputFormat || "");
     const count = Math.max(1, Math.min(maxCount, Math.floor(Math.abs(Number(config.count)) || 1)));
     const activeSize = config.size || "auto";
     const selectedAspect = aspectOptions.find((item) => (item.size || item.value) === activeSize || item.value === activeSize);
@@ -135,6 +137,16 @@ export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = 
                         </div>
                     </>
                 ) : null}
+                <div className="space-y-2.5">
+                    <SettingTitle color={theme.node.muted}>输出格式</SettingTitle>
+                    <div className="grid grid-cols-3 gap-2.5">
+                        {["", "png", "jpeg", "webp", "gif", "svg"].map((format) => (
+                            <OptionPill key={format} selected={outputFormat === format} theme={theme} onClick={() => onOutputFormatChange ? onOutputFormatChange(format) : useConfigStore.getState().updateConfig("imageOutputFormat", format)}>
+                                {format ? imageFormatLabel(format) : "默认"}
+                            </OptionPill>
+                        ))}
+                    </div>
+                </div>
                 {showCount ? (
                     <div className="space-y-2.5">
                         <SettingTitle color={theme.node.muted}>生成张数</SettingTitle>
@@ -270,6 +282,6 @@ function alignDimension(value: number, enabled: boolean) {
 }
 
 export function imageFormatLabel(format: string) {
-    const map: Record<string, string> = { png: "PNG", jpeg: "JPEG", webp: "WebP" };
+    const map: Record<string, string> = { png: "PNG", jpeg: "JPEG", webp: "WebP", gif: "GIF", svg: "SVG" };
     return map[format] || format;
 }
