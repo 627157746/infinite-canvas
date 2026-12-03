@@ -1131,7 +1131,7 @@ export function CreativeWorkflowWorkspace({
                                             <img src={image.dataUrl} alt={image.name} className="aspect-square w-full object-cover" />
                                             <button
                                                 type="button"
-                                                className="absolute right-1 top-1 grid size-6 place-items-center rounded bg-black/65 text-white opacity-0 transition group-hover:opacity-100"
+                                                className="absolute right-1 top-1 grid size-6 place-items-center rounded bg-black/65 text-white transition-opacity hover-reveal"
                                                 onClick={() => void removeAgentReference(image.id)}
                                                 aria-label="删除参考图"
                                             >
@@ -1224,7 +1224,7 @@ export function CreativeWorkflowWorkspace({
                                                 <img src={image.dataUrl} alt={image.name} className="aspect-square w-full object-cover" />
                                                 <button
                                                     type="button"
-                                                    className="absolute right-1 top-1 grid size-6 place-items-center rounded bg-black/65 text-white opacity-0 transition group-hover:opacity-100"
+                                                    className="absolute right-1 top-1 grid size-6 place-items-center rounded bg-black/65 text-white transition-opacity hover-reveal"
                                                     onClick={() => void removeWorkflowReference(image.id)}
                                                     aria-label="删除参考图"
                                                 >

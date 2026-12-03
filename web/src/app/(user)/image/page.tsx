@@ -1655,7 +1655,7 @@ function ReferenceStrip({ references, compact = false, className = "", onRemoveR
                             mask: "点击预览",
                         }}
                     />
-                    <button type="button" className="absolute right-1 top-1 hidden z-10 size-6 items-center justify-center rounded bg-black/60 text-white group-hover:flex" onClick={() => onRemoveReference(item.id)} aria-label="移除参考图">
+                    <button type="button" className="absolute right-1 top-1 z-10 flex size-6 items-center justify-center rounded bg-black/60 text-white hover-reveal" onClick={() => onRemoveReference(item.id)} aria-label="移除参考图">
                         <Trash2 className="size-3.5" />
                     </button>
                 </div>

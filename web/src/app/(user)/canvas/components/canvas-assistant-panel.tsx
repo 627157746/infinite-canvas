@@ -1031,7 +1031,7 @@ function AssistantMessages({ messages, nodeById, onFocusNode, onRetry, onSubmitC
                             <details className="group w-full text-[13px] opacity-75 motion-safe:[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:transition-discrete">
                                 <summary className="group/title flex! w-fit cursor-pointer list-none items-center gap-1.5 text-sm [&::-webkit-details-marker]:hidden">
                                     <Brain className="size-3.5" /> 思考过程
-                                    <ChevronRight className="size-3 opacity-0 motion-safe:transition-opacity group-hover/title:opacity-100 group-open:rotate-90 group-open:opacity-100" aria-hidden="true" />
+                                    <ChevronRight className="size-3 opacity-0 motion-safe:transition-opacity group-hover/title:opacity-100 group-focus-visible/title:opacity-100 group-open:rotate-90 group-open:opacity-100 no-hover:opacity-100" aria-hidden="true" />
                                 </summary>
                                 <div className="mt-1.5 whitespace-pre-wrap leading-5 [overflow-wrap:anywhere]">{reasoning}</div>
                             </details>
@@ -1110,8 +1110,8 @@ function AssistantHistory({
                         )}
                         <span className="block text-xs opacity-50">{session.messages.length} 条消息</span>
                     </div>
-                    <Button type="text" shape="circle" size="small" className="opacity-0 transition group-hover:opacity-100" icon={<Pencil className="size-3.5" />} onClick={() => setEditingId(session.id)} title="重命名" />
-                    <Button type="text" shape="circle" size="small" className="opacity-0 transition group-hover:opacity-100" icon={<Trash2 className="size-3.5" />} onClick={() => onDelete(session.id)} title="删除" />
+                    <Button type="text" shape="circle" size="small" className="transition-opacity hover-reveal" icon={<Pencil className="size-3.5" />} onClick={() => setEditingId(session.id)} title="重命名" />
+                    <Button type="text" shape="circle" size="small" className="transition-opacity hover-reveal" icon={<Trash2 className="size-3.5" />} onClick={() => onDelete(session.id)} title="删除" />
                 </div>
             ))}
         </div>

@@ -223,7 +223,7 @@ function PickerCard({ title, kind, cover, videoUrl, loading, onClick }: { title:
             {videoUrl ? (
                 <Button
                     size="small"
-                    className="!absolute right-2 top-2 z-10 opacity-0 transition group-hover:opacity-100"
+                    className="!absolute right-2 top-2 z-10 transition-opacity hover-reveal"
                     onClick={(event) => {
                         event.stopPropagation();
                         setPreviewOpen(true);

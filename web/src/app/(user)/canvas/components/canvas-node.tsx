@@ -866,7 +866,7 @@ function ImageContent({
             {isBatchChild ? (
                 <button
                     type="button"
-                    className="absolute right-3 top-3 z-30 flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium opacity-0 shadow-[0_8px_20px_rgba(68,64,60,.13)] backdrop-blur-md transition group-hover/batch:opacity-100 hover:scale-[1.02]"
+                    className="absolute right-3 top-3 z-30 flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium shadow-[0_8px_20px_rgba(68,64,60,.13)] backdrop-blur-md transition hover-reveal hover:scale-[1.02]"
                     style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                     onClick={(event) => {
                         event.stopPropagation();
@@ -902,7 +902,7 @@ function BatchFrame({ batchCount, batchExpanded, batchOpening, batchRecovering, 
     const isBatchRoot = batchCount > 1;
     return (
         <div
-            className="group/batch relative h-full w-full overflow-visible"
+            className="group relative h-full w-full overflow-visible"
             onDoubleClick={
                 isBatchRoot
                     ? (event) => {

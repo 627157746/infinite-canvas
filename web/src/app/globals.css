@@ -3,6 +3,14 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant no-hover (@media (hover: none));
+
+@media (hover: hover) {
+    :where(.group:not(:hover)) > .hover-reveal:not(:focus-within) {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
 
 @theme inline {
     --color-background: var(--background);

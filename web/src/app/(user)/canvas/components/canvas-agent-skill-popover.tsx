@@ -120,7 +120,7 @@ export function CanvasAgentSkillPopover({ selectedSkills, onSelect, onDeleteSele
                                 </span>
                             </button>
                             {tab === "user" ? (
-                                <span className="flex shrink-0 opacity-0 transition group-hover:opacity-100">
+                                <span className="flex shrink-0 transition-opacity hover-reveal">
                                     <Button type="text" shape="circle" size="small" icon={<Pencil className="size-3.5" />} aria-label={`编辑 ${skill.name}`} onClick={() => editSkill(skill)} />
                                     <Button type="text" shape="circle" size="small" icon={<Trash2 className="size-3.5" />} aria-label={`删除 ${skill.name}`} onClick={() => removeSkill(skill)} />
                                 </span>
