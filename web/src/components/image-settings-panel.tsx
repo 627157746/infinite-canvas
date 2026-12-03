@@ -55,7 +55,9 @@ type ImageSettingsPanelProps = {
 
 export function ImageSettingsPanel({ config, onConfigChange, onOutputFormatChange, theme, showTitle = true, showSize = true, showCount = true, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5", maxCount = 15, quickCount = 10 }: ImageSettingsPanelProps) {
     const [snapDimensionToStep, setSnapDimensionToStep] = useState(true);
-    const gateway = gatewayImageCaps(config, config.model || config.imageModel);
+    // 生图工作台只写 imageModel，config.model 是文本模型（不在网关 modelSpecs 里），
+    // 所以取能力参数必须优先 imageModel，否则面板会静默回落到硬编码选项。
+    const gateway = gatewayImageCaps(config, config.imageModel || config.model);
     const quality = config.quality || "auto";
     const outputFormat = useConfigStore((state) => (onOutputFormatChange ? config : state.config).imageOutputFormat || "");
     const count = Math.max(1, Math.min(maxCount, Math.floor(Math.abs(Number(config.count)) || 1)));

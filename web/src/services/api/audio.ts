@@ -129,7 +129,8 @@ export function fetchMiniMaxTtsVoices(config: AiConfig, model: string) {
 }
 
 export async function requestAudioGeneration(config: AiConfig, prompt: string, referenceAudio?: ReferenceAudio, signal?: AbortSignal): Promise<Blob> {
-    const model = (config.model || config.audioModel).trim();
+    // config.model 可能是文本模型，看能力参数时优先音频模型；下面请求仍用调用方原本传入的 model。
+    const model = (config.audioModel || config.model).trim();
 	const translation = await findParameterTranslation({...config,model});
 	if (translation) {
 		const result = await executeParameterTranslation({...config,model},translation,await audioTranslationInput(config,model,prompt,referenceAudio),signal);

@@ -31,7 +31,7 @@ type AudioSettingsPanelProps = {
 };
 
 export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = true, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5" }: AudioSettingsPanelProps) {
-    const model = config.model || config.audioModel || "";
+    const model = config.audioModel || config.model || "";
     const grok = isGrok2APITtsConfig(config, model);
     const gemini = isGeminiTtsModel(model) && isGeminiConfig(config, model);
     const miniMax = isMiniMaxTtsConfig(config, model);

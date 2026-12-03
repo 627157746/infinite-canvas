@@ -155,12 +155,12 @@ export function gatewaySupportsFrames(caps: GatewayVideoCaps, mode: string) {
 
 // 首尾帧入口是否可用：网关模型按能力参数和当前模式判断；非网关模型返回 null，调用方走原有规则。
 export function gatewayFrameReferences(config: AiConfig, model?: string) {
-    const caps = gatewayVideoCaps(config, model);
+    const caps = gatewayVideoCaps(config, model || config.videoModel || config.model);
     return caps ? gatewaySupportsFrames(caps, gatewayVideoMode(caps, config.videoMode)) : null;
 }
 
 // 音频生成开关是否可用：非网关模型返回 null。
 export function gatewayVideoAudio(config: AiConfig, model?: string) {
-    const caps = gatewayVideoCaps(config, model);
+    const caps = gatewayVideoCaps(config, model || config.videoModel || config.model);
     return caps ? Boolean(caps.supports_audio) : null;
 }

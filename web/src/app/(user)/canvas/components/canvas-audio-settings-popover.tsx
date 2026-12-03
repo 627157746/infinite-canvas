@@ -66,7 +66,7 @@ export function CanvasAudioSettingsPopover({ config, onConfigChange, resourceOpt
     const audioOptions = useMemo(() => resourceOptions.filter((item) => item.kind === "audio"), [resourceOptions]);
     const cloneAudioNodeId = validCloneAudioNodeId(isAutoDLConfig(config) ? metadata?.referenceAudioNodeId : metadata?.mimoVoiceCloneAudioNodeId, audioOptions);
     // 网关模型选了音色库音色（vc_ 开头）时才拉音色列表，用来在按钮上显示音色名。
-    const gatewayModel = config.model || config.audioModel || "";
+    const gatewayModel = config.audioModel || config.model || "";
     const gatewayCaps = gatewaySpeechCaps(config, gatewayModel);
     const gatewayVoiceId = gatewayCaps ? gatewaySpeechVoice(gatewayCaps, config.audioVoice) : "";
     const { voices: gatewayVoices } = useGatewayVoices(config, gatewayModel, gatewayVoiceId.startsWith("vc_") ? gatewayCaps : null);
@@ -135,7 +135,7 @@ function validCloneAudioNodeId(value: string | undefined, options: CanvasVideoRe
 }
 
 function audioSettingsSummary(config: AiConfig, cloneAudioNodeId: string, audioOptions: CanvasVideoResourceOption[], gatewayVoices: GatewayVoice[] = []) {
-    const model = config.model || config.audioModel || "";
+    const model = config.audioModel || config.model || "";
     const gateway = gatewaySpeechCaps(config, model);
     if (gateway) return gatewayAudioSummary(gateway, config, gatewayVoices);
     if (isGeminiTtsModel(model) && isGeminiConfig(config, model)) return normalizeGeminiTtsVoice(config.geminiTtsVoice);

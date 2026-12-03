@@ -980,7 +980,7 @@ async function requestImages(config: AiConfig & { seedIndex?: number; seedCount?
 		const result = await executeParameterTranslation(config,translation,input,signal);
 		return result.urls.map((dataUrl) => ({id:nanoid(),dataUrl}));
 	}
-    const gateway = gatewayImageCaps(config, config.model);
+    const gateway = gatewayImageCaps(config, config.imageModel || config.model);
     if (gateway) return requestGatewayImages(config, gateway, prompt, references, signal);
     assertImageReferencesSupported(config.model, references);
     if (config.imageOutputFormat === "gif" || config.imageOutputFormat === "svg") config = { ...config, streamImages: "" };
@@ -1096,6 +1096,8 @@ async function syncCanvasImageTask(task: CanvasImageTask, resultId = task.starte
 
 export async function requestGeneration(config: AiConfig & { seedIndex?: number; seedCount?: number }, prompt: string) {
     try {
+        // 面板传进来的 config 可能仍带文本模型 model，先统一成生图模型再取能力参数。
+        config = { ...config, model: config.imageModel || config.model };
         const images = await requestImages(config, prompt, []);
         refreshRemoteUser(config);
         return syncGeneratedImages(images);
@@ -1107,6 +1109,7 @@ export async function requestGeneration(config: AiConfig & { seedIndex?: number;
 
 export async function requestEdit(config: AiConfig & { seedIndex?: number; seedCount?: number }, prompt: string, references: ReferenceImage[]) {
     try {
+        config = { ...config, model: config.imageModel || config.model };
         const images = await requestImages(config, prompt, references);
         refreshRemoteUser(config);
         return syncGeneratedImages(images);
@@ -1118,6 +1121,8 @@ export async function requestEdit(config: AiConfig & { seedIndex?: number; seedC
 
 export async function createCanvasImageTask(config: AiConfig & { seedIndex?: number; seedCount?: number }, prompt: string, references: ReferenceImage[], options: CanvasImageTaskOptions = {}): Promise<CanvasImageTask> {
 	const translation = await findParameterTranslation(config);
+    // 画布节点上 model 是当前能力对应的模型，但外层 config 可能是文本模型；统一成生图模型再取能力参数。
+    if (!translation) config = { ...config, model: config.imageModel || config.model };
     if (!usesAccountProxy(config)) {
         const images = await requestImages({ ...config, count: "1" }, prompt, references, options.signal);
         options.signal?.throwIfAborted();
@@ -1170,7 +1175,7 @@ export async function pollCanvasImageTaskStatus(taskId: string, signal?: AbortSi
 }
 
 async function createCanvasImageTaskRequest(config: AiConfig & { seedIndex?: number; seedCount?: number }, prompt: string, references: ReferenceImage[], params: ImageRequestParams, options: CanvasImageTaskOptions): Promise<RequestInit> {
-    const gateway = gatewayImageCaps(config, config.model);
+    const gateway = gatewayImageCaps(config, config.imageModel || config.model);
     if (!gateway) assertImageReferencesSupported(config.model, references);
     const taskChannelId = channelIdForActiveModel(config);
     const taskChannelHeader: Record<string, string> = config.channelMode === "remote" && taskChannelId ? { "X-Model-Channel-ID": taskChannelId } : {};
